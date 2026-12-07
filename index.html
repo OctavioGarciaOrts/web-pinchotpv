@@ -3,41 +3,430 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Pincho TPV · Próximamente</title>
-  <meta name="description" content="Pincho TPV, de la familia de programas Pincho para Windows. Estamos preparando su web.">
+  <title>Pincho TPV · Gestión de bares, restaurantes y tiendas con varias cajas</title>
+  <meta name="description" content="Pincho TPV: el programa de la oficina para llevar bares, cafeterías, restaurantes y tiendas, cada uno con su caja: cajas y descuadres, tickets, carta de artículos, facturas, almacén, compras, cobros e informes.">
   <meta name="theme-color" content="#0b1a30">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Pincho TPV">
+  <meta property="og:description" content="Todos tus locales y sus cajas, llevados desde la oficina.">
+  <meta property="og:url" content="https://pinchotpv.es/">
+  <meta property="og:image" content="https://pinchotpv.es/img/og-pincho.jpg">
   <link rel="canonical" href="https://pinchotpv.es/">
-  <link rel="icon" href="img/familia/tpv.webp" type="image/webp">
+  <link rel="icon" href="favicon.ico">
+  <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
   <link rel="stylesheet" href="css/estilos.css">
-  <style>
-    .proximamente { min-height: 70vh; display: grid; place-items: center; text-align: center; padding: 72px 0; }
-    .proximamente .logo-prox { width: 160px; height: 160px; margin: 0 auto 28px; filter: drop-shadow(0 18px 30px rgba(0,0,0,.5)); }
-    .proximamente h1 { font-size: clamp(2.4rem, 6vw, 4rem); }
-    .proximamente .entradilla { margin: 18px auto 30px; }
-    .proximamente .datos-contacto { display: inline-grid; text-align: left; margin-top: 8px; }
-  </style>
   <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
+<!-- El fondo en movimiento del programa, detrás de toda la página (js/movimiento.js) -->
 <canvas class="fondo-pagina fondo-vivo" data-fondo="pagina" aria-hidden="true"></canvas>
-<div class="aviso-desarrollo">Pincho TPV está en desarrollo. Si quieres probarlo antes que nadie, <a href="#contacto">escríbenos</a>.</div>
-<main>
-<section class="proximamente">
+
+<div class="aviso-desarrollo">
+  Pincho TPV está en desarrollo. Si quieres probarlo antes que nadie, <a href="#contacto">escríbenos</a>.
+</div>
+
+<header class="barra">
   <div class="contenedor">
-    <img class="logo-prox" src="img/familia/tpv.webp" alt="Logotipo de Pincho TPV" width="160" height="160">
-    <p class="antetitulo"><span>Pincho</span> TPV · programa para Windows</p>
-    <h1>Muy pronto, su web</h1>
-    <p class="entradilla">Estamos preparando la página de Pincho TPV. Mientras tanto, cuéntanos qué necesitas y te enseñamos el programa sin compromiso.</p>
-    <ul class="datos-contacto" id="contacto">
-      <li><img src="img/iconos/correo.webp" alt="" width="64" height="64"><span><small>Correo</small><a href="mailto:correo@octaviogarciaorts.es?subject=Pincho%20TPV">correo@octaviogarciaorts.es</a></span></li>
-      <li><img src="img/iconos/movil.webp" alt="" width="64" height="64"><span><small>Móvil</small><a href="tel:+34637442106">637 442 106</a></span></li>
-      <li><img src="img/iconos/telefono.webp" alt="" width="64" height="64"><span><small>Teléfono</small><a href="tel:+34966091133">96 609 11 33</a></span></li>
-    </ul>
+    <a class="marca" href="#">
+      <img src="img/logo-128.webp" alt="" width="58" height="58">
+      <span>Pincho <b>TPV</b></span>
+    </a>
+    <button class="boton-menu" type="button" aria-label="Abrir el menú" aria-expanded="false" aria-controls="menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <nav aria-label="Principal">
+      <ul class="menu" id="menu">
+        <li><a href="#incluye">Qué incluye</a></li>
+        <li><a href="#pantallas">En marcha</a></li>
+        <li><a href="#normativa">Normativa</a></li>
+        <li><a href="#preguntas">Preguntas</a></li>
+        <li><a class="boton boton-principal" href="#contacto">Pedir una demostración</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<!-- ============ PORTADA: el programa tal cual es ============ -->
+<section class="portada">
+  <div class="contenedor">
+   <div class="portada-arriba">
+    <div class="portada-logo" data-logo>
+      <span class="halo" aria-hidden="true"></span>
+      <img src="img/logo-512.webp" alt="Logotipo de Pincho TPV" width="512" height="512" draggable="false">
+      <span class="brillo" aria-hidden="true"></span>
+    </div>
+    <div class="portada-texto">
+      <p class="antetitulo"><span>Pincho</span> TPV · programa para Windows</p>
+      <h1 data-palabras>Todos tus locales, cuadrados desde la oficina</h1>
+      <p class="rotativo" aria-hidden="true">Todo en uno: <span class="rotativo-caja"><span data-rotar="cajas|tickets|carta|locales|facturas|almacén|compras|cobros|SII">cajas</span></span></p>
+      <p class="entradilla">Pincho TPV es el programa de la oficina para llevar tus bares, cafeterías, restaurantes o tiendas, cada uno con su caja. Ves cada turno con su descuadre, las ventas de todos los locales al momento, la carta y los precios, las facturas, el almacén y los cobros, en un solo programa para Windows.</p>
+      <div class="acciones">
+        <a class="boton boton-principal" href="#contacto">Pedir una demostración</a>
+        <a class="boton-ver" href="#pantallas">
+          <span class="ver-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6.5v11l9-5.5z"/></svg></span>
+          <span class="ver-texto"><b>Míralo en marcha</b></span>
+        </a>
+      </div>
+      <ul class="garantias">
+        <li>Las ventas de cada caja, al momento en la oficina</li>
+        <li>Para Windows, en tu oficina o en la nube</li>
+        <li>Hablas directamente con quien lo programa</li>
+      </ul>
+    </div>
+   </div>
+
+    <!-- La pantalla de Inicio del programa, en directo: fondo en movimiento, reloj, tarjetas y gráfico (js/movimiento.js) -->
+    <div class="escaparate">
+      <div class="escaparate-cabecera">
+        <p class="en-directo"><span class="punto" aria-hidden="true"></span>En directo: así se ve el programa al abrirlo</p>
+        <div class="interruptor" role="group" aria-label="Tema del programa">
+          <span>Tema del programa</span>
+          <span class="interruptor-botones">
+            <button type="button" data-tema="claro" aria-pressed="true">Claro</button>
+            <button type="button" data-tema="oscuro" aria-pressed="false">Oscuro</button>
+          </span>
+        </div>
+        <div class="interruptor interruptor-menu" role="group" aria-label="Menú del programa">
+          <span>Menú</span>
+          <span class="interruptor-botones">
+            <button type="button" data-menu-modo="arriba" aria-pressed="true">Arriba</button>
+            <button type="button" data-menu-modo="lateral" aria-pressed="false">Lateral</button>
+          </span>
+        </div>
+      </div>
+
+      <figure class="app" id="app" data-tema="claro" data-menu="arriba" aria-label="Recreación de la pantalla de inicio de Pincho TPV con datos de ejemplo">
+        <canvas class="fondo-vivo" data-fondo="programa" aria-hidden="true"></canvas>
+        <div class="app-lateral" aria-hidden="true">
+          <img class="lat-logo" src="img/logo-180.webp" alt="">
+          <img src="img/programa/lateral-monitor.webp" alt="">
+          <img src="img/programa/lateral-luna.webp" alt="">
+          <img src="img/programa/lateral-aspecto.webp" alt="">
+          <img src="img/programa/lateral-gota.webp" alt="">
+          <img src="img/programa/lateral-ventanas.webp" alt="">
+          <img src="img/programa/lateral-agenda.webp" alt="">
+          <img class="lat-salir" src="img/programa/lateral-salir.webp" alt="">
+        </div>
+        <!-- Menú lateral: el programa permite llevar el menú arriba o a la izquierda -->
+        <nav class="app-menulat" aria-label="Menú lateral del programa">
+          <div class="menulat-marca"><img src="img/logo-128.webp" alt=""><span>Pincho<b>TPV</b></span></div>
+          <div class="menulat-buscar" aria-hidden="true"><span>Buscar en el menú…</span><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg></div>
+          <div class="menulat-grupo"><button type="button" aria-expanded="false">Maestros</button><div class="menulat-items"><ul><li><img src="img/programa/menu-clientes.webp" alt="">Clientes</li><li><img src="img/programa/menu-articulos.webp" alt="">Artículos</li><li><img src="img/programa/menu-familias.webp" alt="">Familias</li><li><img src="img/programa/menu-operarios.webp" alt="">Operarios</li></ul></div></div>
+          <div class="menulat-grupo"><button type="button" aria-expanded="false">Almacén</button></div>
+          <div class="menulat-grupo abierto"><button type="button" aria-expanded="true">TPV</button><div class="menulat-items"><ul><li>Distribuciones</li><li>Cajas</li><li>Estado de la Sincronización</li></ul></div></div>
+          <div class="menulat-grupo"><button type="button" aria-expanded="false">Facturación</button></div>
+          <div class="menulat-grupo"><button type="button" aria-expanded="false">Compras</button></div>
+          <div class="menulat-grupo"><button type="button" aria-expanded="false">Tesorería</button></div>
+          <div class="menulat-grupo"><button type="button" aria-expanded="false">Utilidades</button></div>
+        </nav>
+        <div class="app-principal">
+          <div class="app-menu">
+            <div class="menu-sup">
+              <button type="button" class="menu-op" data-menu aria-expanded="false" aria-controls="megamenu">Maestros</button>
+              <span class="menu-op">Almacén</span><span class="menu-op">TPV</span><span class="menu-op">Facturación</span><span class="menu-op">Compras</span><span class="menu-op">Tesorería</span><span class="menu-op">Utilidades</span>
+            </div>
+            <span class="menu-buscar" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.5"/><path d="M15 15l6 6"/></svg></span>
+            <span class="app-ventana" aria-hidden="true"><i></i><i></i><i></i></span>
+            <div class="megamenu" id="megamenu" aria-label="Menú Maestros">
+              <div class="mega-fila"><span class="mega-op"><img src="img/programa/menu-clientes.webp" alt="" loading="lazy">Clientes</span><span class="mega-op"><img src="img/programa/menu-articulos.webp" alt="" loading="lazy">Artículos</span><span class="mega-op"><img src="img/programa/menu-familias.webp" alt="" loading="lazy">Familias</span><span class="mega-op"><img src="img/programa/menu-proveedores.webp" alt="" loading="lazy">Proveedores</span></div>
+              <div class="mega-fila"><span class="mega-op"><img src="img/programa/menu-clasificaciones.webp" alt="" loading="lazy">Establecimientos</span><span class="mega-op"><img src="img/programa/menu-operarios.webp" alt="" loading="lazy">Operarios</span><span class="mega-op"><img src="img/programa/menu-zonas.webp" alt="" loading="lazy">Salones</span><span class="mega-op"><img src="img/programa/menu-textos.webp" alt="" loading="lazy">Destinos Impresión</span></div>
+              <div class="mega-fila"><span class="mega-op"><img src="img/programa/menu-tipo-iva.webp" alt="" loading="lazy">Tipo de IVA</span><span class="mega-op"><img src="img/programa/menu-formas-pago.webp" alt="" loading="lazy">Formas de Pago</span><span class="mega-op"><img src="img/programa/menu-tarjetas.webp" alt="" loading="lazy">Conceptos Gastos TPV</span><span class="mega-op"><img src="img/programa/menu-series.webp" alt="" loading="lazy">Series</span></div>
+              <div class="mega-fila"><span class="mega-op"><img src="img/programa/menu-comerciales.webp" alt="" loading="lazy">Comerciales</span><span class="mega-op"><img src="img/programa/menu-bancos.webp" alt="" loading="lazy">Bancos</span><span class="mega-op"><img src="img/programa/menu-grupos-familias.webp" alt="" loading="lazy">Grupos de Familias</span><span class="mega-op"><img src="img/programa/menu-provincias.webp" alt="" loading="lazy">Provincias</span></div>
+          </div>
+          </div>
+          <div class="app-pestanas" aria-hidden="true"><span class="pestana-inicio"><svg viewBox="0 0 24 24"><path d="M2.5 12L12 3.5l9.5 8.5h-3v8.5h-5v-6h-3v6h-5V12z"/></svg>Inicio</span><i></i></div>
+          <div class="app-inicio">
+            <div class="inicio-cabecera">
+              <span class="ejercicio" aria-hidden="true"><img src="img/programa/empresa-re.webp" alt="" width="48" height="44"><b class="flecha izq"></b><b data-anio>2026</b><b class="flecha der"></b></span>
+              <p class="saludo">
+                <span data-saludo>Buenas tardes</span><i>·</i><span data-fecha>lunes, 9 de noviembre de 2026</span><i>·</i><span class="hora"><img src="img/programa/icono-noticias.webp" alt="" width="22" height="22"><span data-hora>18:00</span></span>
+                <span class="saludo-extra"><i>·</i><span class="tiempo"><img src="img/programa/icono-tiempo.webp" alt="" width="44" height="34">21°/13°</span><span class="refran"><button type="button" data-refran="-1" aria-label="Refrán anterior">‹</button><span data-refran-texto>«Cuentas claras, amistades largas»</span><button type="button" data-refran="1" aria-label="Refrán siguiente">›</button></span></span>
+              </p>
+              <span class="usuario"><span><b>LAURA</b><small>Gerencia</small></span><span class="avatar" aria-hidden="true">L</span></span>
+            </div>
+
+            <div class="tarjetas">
+              <div class="tarjeta" style="--acento:#1f3864"><span class="t-titulo">Ventas de hoy</span><b class="t-valor" data-valor="hoy">1.103,65 €</b><span class="t-detalle">60 tickets · medio 18,39 € · 2 tiendas</span></div>
+              <div class="tarjeta" style="--acento:#f2a33a"><span class="t-titulo">Cajas abiertas</span><b class="t-valor" data-valor="cajas">1</b><span class="t-detalle bien">Pendientes de cierre</span></div>
+              <div class="tarjeta" style="--acento:#6a3d8f"><span class="t-titulo">Establecimientos</span><b class="t-valor" data-valor="locales">4</b><span class="t-detalle">Activos de 5</span></div>
+              <div class="tarjeta" style="--acento:#006994"><span class="t-titulo" data-titulo="mes">Ventas del mes</span><b class="t-valor" data-valor="mes">9.912,85 €</b><span class="t-detalle" data-detalle="mes">632 tickets</span></div>
+              <div class="tarjeta" style="--acento:#2e7d32"><span class="t-titulo" data-titulo="ano">Ventas de 2026</span><b class="t-valor" data-valor="ano">553.933,85 €</b><span class="t-detalle" data-detalle="ano">38.581 tickets</span></div>
+              <div class="tarjeta" style="--acento:#c62828"><span class="t-titulo">Gastos de caja del mes</span><b class="t-valor" data-valor="gastos">32,20 €</b><span class="t-detalle">2 apuntes</span></div>
+            </div>
+
+            <div class="zona">
+              <div class="bloque grafico">
+                <div class="grafico-cabecera">
+                  <span class="grafico-titulo" data-titulo="grafico">Ventas por meses (sin IVA)</span>
+                  <button type="button" class="tipo-boton" data-tipo-boton aria-haspopup="true" aria-expanded="false" aria-label="Tipo de gráfico" title="Tipo de gráfico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="12" width="4" height="8" fill="#2f80d1"/><rect x="10" y="6" width="4" height="14" fill="#f2a33a"/><rect x="16" y="9" width="4" height="11" fill="#2f80d1"/></svg></button>
+                  <ul class="tipo-menu" data-tipo-menu role="menu" hidden>
+                    <li><button type="button" role="menuitemradio" data-tipo="barras" aria-checked="true">Barras</button></li>
+                    <li><button type="button" role="menuitemradio" data-tipo="apiladas" aria-checked="false">Barras apiladas</button></li>
+                    <li><button type="button" role="menuitemradio" data-tipo="lineas" aria-checked="false">Líneas</button></li>
+                    <li><button type="button" role="menuitemradio" data-tipo="areas" aria-checked="false">Áreas</button></li>
+                  </ul>
+                </div>
+                <div class="grafico-lienzo">
+                  <span class="leyenda"><i class="ant"></i><span data-anio-ant>2025</span><i class="act"></i><span data-anio>2026</span></span>
+                  <svg class="grafico-svg" role="img" aria-label="Gráfico de las ventas de cada mes, este año y el anterior"></svg>
+                </div>
+              </div>
+              <div class="bloque listas">
+                <div class="listas-cabecera">
+                  <div class="listas-pestanas" role="tablist" aria-label="Listas de inicio">
+                    <button type="button" role="tab" aria-selected="true" data-lista="clientes">Mejores clientes de <span data-anio>2026</span></button>
+                    <button type="button" role="tab" aria-selected="false" data-lista="vencidos">Recibos vencidos</button>
+                    <button type="button" role="tab" aria-selected="false" data-lista="vendidos">Artículos más vendidos</button>
+                  </div>
+                  <button type="button" class="listas-flecha" data-desplazar="-1" aria-label="Pestañas anteriores">‹</button><button type="button" class="listas-flecha" data-desplazar="1" aria-label="Más pestañas">›</button>
+                </div>
+                <div class="lista-caja">
+                  <table class="lista" data-tabla="clientes"><thead><tr><th>Cliente</th><th class="num ocultable">Facturas</th><th class="num">Facturado</th><th class="num">% del total</th></tr></thead><tbody></tbody></table>
+                  <table class="lista" data-tabla="vencidos" hidden><thead><tr><th>Cliente</th><th>Factura</th><th class="ocultable">Vencimiento</th><th class="num">Días</th><th class="num">Pendiente</th></tr></thead><tbody></tbody></table>
+                  <table class="lista" data-tabla="vendidos" hidden><thead><tr><th>Artículo</th><th>Familia</th><th class="num">Unidades</th><th class="num">Importe</th></tr></thead><tbody></tbody></table>
+                </div>
+              </div>
+            </div>
+
+            <div class="pie-inicio">
+              <div class="atajos" aria-label="Atajos">
+                <span class="atajo"><img src="img/programa/atajo-t-articulos.webp" alt="Artículos" width="138" height="140"></span>
+                <span class="atajo"><img src="img/programa/atajo-t-distribuciones.webp" alt="Distribuciones" width="138" height="140"></span>
+                <span class="atajo"><img src="img/programa/atajo-t-estadistica.webp" alt="Estadística" width="138" height="140"></span>
+                <span class="atajo"><img src="img/programa/atajo-t-almacen.webp" alt="Movimientos de almacén" width="138" height="140"></span>
+                <span class="atajo"><img src="img/programa/atajo-t-stock.webp" alt="Resumen de stock actual" width="138" height="140"></span>
+                <span class="atajo"><img src="img/programa/atajo-t-bancos.webp" alt="Movimientos bancarios" width="138" height="140"></span>
+                <span class="atajo"><img src="img/programa/atajo-t-facturas.webp" alt="Facturas" width="138" height="140"></span>
+              </div>
+              <div class="opciones-inicio">
+                <label style="display:none"><input type="checkbox" data-con-iva> Importes con IVA</label>
+                <button type="button" class="actualizar" data-actualizar aria-label="Volver a calcular los indicadores"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 9A8 8 0 0 0 5 7.5M4.5 15A8 8 0 0 0 19 16.5"/><path d="M5 3.5v4h4M19 20.5v-4h-4"/></svg></button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </figure>
+      <p class="pie-captura">Recreación en directo de la pantalla de inicio, con el mismo fondo en movimiento que el programa. Cambia entre el menú de arriba y el lateral, abre el menú Maestros, cambia el tipo de gráfico con su botón o pasa por las listas. Los datos son de ejemplo.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ QUÉ INCLUYE: presentado como un ticket de caja ============ -->
+<section class="seccion" id="incluye">
+  <div class="contenedor">
+    <div class="cabecera">
+      <h2>Qué incluye</h2>
+      <p class="entradilla">Todo lo que la oficina necesita para llevar tus bares, cafeterías, restaurantes o tiendas, cada uno con su caja.</p>
+    </div>
+
+    <table class="lineas-factura">
+      <thead><tr><th scope="col">Concepto</th><th scope="col">Detalle</th></tr></thead>
+      <tbody>
+        <tr><td>Establecimientos</td><td>Cada local con su serie de tickets, sus datos y la clave del encargado. Salones y mesas (barra, comedor, terraza) con su propia tarifa, operarios con foto, descuentos de un botón, conceptos de gasto de caja y destinos de las comandas: cocina, barra o postres.</td></tr>
+        <tr><td>Cajas</td><td>Cada turno con quién abrió y quién cerró: fondo, efectivo, tarjeta, Bizum, transferencias, invitaciones y gastos. El descuadre sale en rojo si falta dinero y en azul si sobra, y se ven las cajas que quedaron sin cerrar. Cada caja con su arqueo, sus tickets y sus gastos.</td></tr>
+        <tr><td>Locales conectados</td><td>Un semáforo por local con la última subida, el último ticket, la caja abierta y las ventas de hoy, que se actualiza solo cada minuto. Las cajas envían sus ventas a la oficina y recogen de ella los artículos y los precios.</td></tr>
+        <tr><td>Tickets</td><td>Los tickets de todos los locales en una sola lista, con sus opciones y extras, consumo del personal, descuentos, promociones como el 2x1 y el cobro por forma de pago.</td></tr>
+        <tr><td>Carta de artículos</td><td>Tres tarifas con IVA, texto corto para el botón de la caja y destino de la comanda. Familias agrupadas y cambio de IVA por familia. Stock con mínimos en lo que se vende tal cual.</td></tr>
+        <tr><td>Facturas, albaranes y presupuestos</td><td>Factura en sustitución de tickets que cuadra al céntimo, facturas con su serie de la oficina, albaranes y presupuestos, por correo o por WhatsApp. Rectificativas, recargo de equivalencia e IRPF.</td></tr>
+        <tr><td>Clientes</td><td>NIF validado con la Agencia Tributaria, lectura del DNI, cobros, histórico, WhatsApp y correo, direcciones de envío, mapa y rutas.</td></tr>
+        <tr><td>Almacén y compras</td><td>Entradas de almacén y stock valorado, que baja solo con cada ticket. Compras y gastos de los proveedores con su IVA.</td></tr>
+        <tr><td>Cobros, pagos y bancos</td><td>Recibos y vencimientos, anticipos, movimientos bancarios y resúmenes de deudas de clientes y proveedores.</td></tr>
+        <tr><td>CRM</td><td>Posibles clientes, oportunidades como bodas, comuniones o comidas de empresa, y su seguimiento.</td></tr>
+        <tr><td>SII</td><td>Si tu empresa está en el Suministro Inmediato de Información, los tickets que suben las cajas se envían solos a la Agencia Tributaria, uno a uno, a medida que llegan.</td></tr>
+        <tr><td>Informes</td><td>Resúmenes de ventas por establecimiento, por cliente y por artículo, modelo 347, rutas de comerciales y vista previa con salida a impresora, PDF o correo.</td></tr>
+        <tr><td>Estadísticas</td><td>Ventas, ticket medio y márgenes comparados con el año anterior, por semana, mes o año, con gráficos, horas punta y productos más vendidos.</td></tr>
+        <tr><td>Agenda</td><td>Citas y tareas con recordatorios, calendario y agenda telefónica.</td></tr>
+        <tr><td>Listas y copias</td><td>Cualquier lista se busca, se filtra, se agrupa y se pasa a Excel. Copias de seguridad automáticas mientras trabajas, gestor de documentos y menús y permisos para cada usuario.</td></tr>
+      </tbody>
+    </table>
+    <div class="total-factura" data-al-ver><span>TOTAL</span><strong>Todos tus locales en un programa</strong></div>
+  </div>
+</section>
+
+<!-- ============ PANTALLAS: escenas de vídeo (js/escenas.js) ============ -->
+<section class="seccion" id="pantallas">
+  <div class="contenedor">
+    <div class="cabecera">
+      <h2>El programa, en marcha</h2>
+      <p class="entradilla">Un vistazo rápido a las pantallas de Pincho TPV. Si quieres verlo con calma y con tus propios locales, te lo enseñamos en una demostración.</p>
+    </div>
+
+    <figure class="cine" data-escenas>
+      <div class="cine-marco">
+        <canvas class="cine-lienzo" role="img" aria-label="Escenas del programa: las cajas de cada local, el estado de los locales, un ticket y la carta de artículos"></canvas>
+        <div class="cine-velo" aria-hidden="true"></div>
+        <p class="cine-titulo" aria-hidden="true"><span class="cine-num">01</span><span class="cine-texto">Todas las cajas, cuadradas</span></p>
+        <div class="cine-progreso" aria-hidden="true"></div>
+        <button class="cine-pausa" type="button" aria-label="Pausar las escenas" aria-pressed="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-pausa" d="M8 5v14M16 5v14"/><path class="i-play" d="M8 5l11 7-11 7z"/></svg>
+        </button>
+      </div>
+      <figcaption class="cine-pie">
+        <div><b>Cajas</b><span>Cada turno con su efectivo, su tarjeta y su descuadre.</span></div>
+        <div><b>Locales</b><span>El semáforo de cada local y sus ventas de hoy.</span></div>
+        <div><b>Tickets y carta</b><span>Cada venta con sus extras y cada artículo con sus tarifas.</span></div>
+      </figcaption>
+    </figure>
+
+    <p class="nota">Imágenes reales del programa con una empresa y datos de ejemplo.</p>
+  </div>
+</section>
+
+<!-- ============ NORMATIVA: tickets, facturas y Hacienda ============ -->
+<section class="seccion" id="normativa">
+  <div class="contenedor dos-columnas normativa-cabecera">
+    <div>
+      <p class="antetitulo">Normativa</p>
+      <h2>Tickets y facturas, como manda Hacienda</h2>
+      <p class="entradilla" style="margin-top:16px">Pincho TPV numera cada venta, no deja tocar lo emitido y hace las facturas que te piden tus clientes sin declarar dos veces la misma venta.</p>
+      <ul class="marcas">
+        <li>Cada venta que se cobra en una caja es un ticket: una factura simplificada con su número en la serie del local.</li>
+        <li>Los tickets no se rectifican ni se anulan desde la oficina, y una factura emitida ya no se puede modificar ni borrar: se corrige con otra factura.</li>
+        <li>Para emitir una factura a un cliente, su NIF tiene que estar validado con la Agencia Tributaria.</li>
+      </ul>
+    </div>
+    <div class="papel-factura" data-al-ver role="img" aria-label="Ejemplo de ticket de un bar con una promoción 2x1 cobrado con Bizum">
+      <div class="sello" aria-hidden="true">✓ Cobrado<br>con Bizum</div>
+      <header>
+        <div>
+          <div class="tipo">TICKET BP-004182</div>
+          <div class="datos">Bar La Plaza · Terraza, mesa 6<br>Restaurantes de Ejemplo S. L.</div>
+        </div>
+      </header>
+      <table>
+        <tr><td>Caña (4) · promoción 2x1</td><td>4,40 €</td></tr>
+        <tr><td>Tapa de ensaladilla (2)</td><td>7,00 €</td></tr>
+        <tr><td>Café con leche</td><td>1,60 €</td></tr>
+      </table>
+      <div class="total">
+        <span class="vf">Factura simplificada · IVA incluido</span>
+        <b>TOTAL<em>13,00 €</em></b>
+      </div>
+    </div>
+  </div>
+
+  <div class="contenedor">
+    <div class="normas">
+      <article class="norma" data-al-ver>
+        <div class="distintivo d-antifraude" aria-hidden="true">
+          <svg viewBox="0 0 48 48"><path d="M12 4h24v40l-4-3-4 3-4-3-4 3-4-3-4 3z"/><path d="M18 16h12M18 23h12M18 30h8"/></svg>
+          <span>Tickets</span>
+        </div>
+        <p class="estado bien">Una serie por local</p>
+        <h3>Factura simplificada en cada venta</h3>
+        <p>Cada ticket lleva su número en la serie del establecimiento y queda tal cual se cobró. Si el cliente necesita una factura completa a su nombre, se hace una factura en sustitución que cita los tickets a los que sustituye, sin cambiarlos y sin que la venta quede declarada dos veces.</p>
+        <p class="leyes">
+          <a href="https://www.boe.es/eli/es/rd/2012/11/30/1619" target="_blank" rel="noopener">Real Decreto 1619/2012 (facturación)</a>
+        </p>
+      </article>
+      <article class="norma" data-al-ver>
+        <div class="distintivo d-verifactu" aria-hidden="true">
+          <b>VERI<i>*</i>FACTU</b>
+          <span>Preparado</span>
+        </div>
+        <p class="estado listo">Facturas, cuando toque</p>
+        <h3>VERI*FACTU en las facturas</h3>
+        <p>Las facturas que se emiten desde la oficina están preparadas para VERI*FACTU: si la empresa lo activa, cada una se envía a la Agencia Tributaria y se imprime con su código QR, y la lista marca en verde las aceptadas y en rojo las rechazadas. El Real Decreto-ley 43/2026 aplaza su obligación al 6 de octubre de 2028, pendiente de su convalidación en el Congreso.</p>
+        <p class="leyes">
+          <a href="https://www.boe.es/eli/es/rd/2023/12/05/1007" target="_blank" rel="noopener">Real Decreto 1007/2023</a>
+          <a href="https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-24701" target="_blank" rel="noopener">Real Decreto-ley 43/2026</a>
+        </p>
+      </article>
+      <article class="norma" data-al-ver>
+        <div class="distintivo d-electronica" aria-hidden="true">
+          <svg viewBox="0 0 48 48"><path d="M8 10h32v24H8z"/><path d="M16 40h16M24 34v6"/><path d="M17 22l5 5 9-10"/></svg>
+          <span>SII</span>
+        </div>
+        <p class="estado bien">Si tu empresa lo usa</p>
+        <h3>Suministro Inmediato de Información</h3>
+        <p>Con el SII activado, los tickets que suben las cajas se envían como facturas simplificadas, uno a uno, a medida que llegan a la oficina, igual que las facturas y las compras. Las empresas que están en el SII quedan fuera de VERI*FACTU.</p>
+        <p class="leyes">
+          <a href="https://www.boe.es/eli/es/rd/2016/12/02/596" target="_blank" rel="noopener">Real Decreto 596/2016 (SII)</a>
+        </p>
+      </article>
+    </div>
+    <p class="nota">Normativa a diciembre de 2026. Los distintivos de esta sección son ilustrativos y no son logotipos oficiales de la Agencia Tributaria.</p>
+  </div>
+</section>
+
+<!-- ============ DÓNDE TRABAJAR: RED LOCAL O NUBE ============ -->
+<section class="seccion" id="donde">
+  <div class="contenedor">
+    <div class="cabecera">
+      <p class="antetitulo">Tu oficina o la nube</p>
+      <h2>Trabaja donde te venga mejor</h2>
+      <p class="entradilla">Pincho TPV se adapta a tu forma de trabajar: en los ordenadores de tu oficina o en la nube, para entrar desde cualquier sitio. Tú eliges, y puedes cambiar más adelante.</p>
+    </div>
+    <div class="modos">
+      <article class="modo" data-al-ver>
+        <div class="modo-icono" aria-hidden="true">
+          <svg viewBox="0 0 48 48"><rect x="5" y="8" width="24" height="17" rx="2"/><path d="M13 31h8M17 25v6"/><rect x="31" y="6" width="12" height="28" rx="2"/><path d="M35 12h4M35 17h4"/><path d="M17 31v6h20v-3M17 37H9v4M37 37h4v4"/></svg>
+        </div>
+        <p class="estado bien">Sin cuota mensual</p>
+        <h3>En tu red local</h3>
+        <p>El programa y los datos se quedan en los ordenadores de tu oficina. Un equipo hace de servidor y el resto trabaja a la vez sobre los mismos datos, sin depender de internet para trabajar.</p>
+        <ul class="ventajas">
+          <li>Uno o varios puestos dentro de la oficina</li>
+          <li>Tus datos, en tus equipos</li>
+          <li>Sin gastos fijos por el servicio</li>
+        </ul>
+      </article>
+      <article class="modo modo-nube" data-al-ver>
+        <div class="modo-icono" aria-hidden="true">
+          <svg viewBox="0 0 48 48"><path d="M14 36h22a8 8 0 0 0 1-15.9A12 12 0 0 0 14.3 17 9.5 9.5 0 0 0 14 36z"/><rect x="18.5" y="24" width="11" height="8" rx="1.5"/><path d="M20.5 24v-2.5a3.5 3.5 0 0 1 7 0V24"/></svg>
+        </div>
+        <p class="estado listo">Opcional, con cuota mensual</p>
+        <h3>En la nube, con AWS</h3>
+        <p>Si necesitas trabajar fuera de la oficina, el programa puede funcionar en los servidores de Amazon Web Services (AWS), la plataforma en la nube más utilizada del mundo, con la máxima seguridad. Entras desde cualquier lugar y a cualquier hora, con la misma información que en la oficina.</p>
+        <ul class="ventajas">
+          <li>Desde casa, de viaje o desde otra sede</li>
+          <li>Disponible las 24 horas, todos los días</li>
+          <li>La seguridad profesional de AWS</li>
+        </ul>
+        <p class="modo-nota">Esta opción tiene un coste mensual por el servicio en la nube. Te lo calculamos sin compromiso según los puestos que necesites.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CÓMO EMPEZAR ============ -->
+<section class="seccion seccion-niebla" id="como-empezar">
+  <div class="contenedor">
+    <div class="cabecera">
+      <h2>Cómo empezar</h2>
+      <p class="entradilla">Te acompañamos desde el primer día, también si vienes de otro programa.</p>
+    </div>
+    <ol class="pasos" data-al-ver>
+      <li><h3>Hablamos</h3><p>Nos cuentas cuántos locales tienes y cómo trabajan, y te enseñamos el programa con una cadena de ejemplo.</p></li>
+      <li><h3>Lo instalamos</h3><p>En la oficina y en la caja de cada local, con tus establecimientos, tus salones y tu carta.</p></li>
+      <li><h3>Pasamos tus datos</h3><p>Clientes, artículos y proveedores desde tu programa anterior, para seguir sin perder nada.</p></li>
+      <li><h3>Seguimos contigo</h3><p>Asistencia remota cuando la necesites, copias de seguridad y actualizaciones automáticas.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============ PREGUNTAS ============ -->
+<section class="seccion" id="preguntas">
+  <div class="contenedor">
+    <div class="cabecera"><h2>Preguntas frecuentes</h2></div>
+    <div class="preguntas">
+      <details><summary>¿Para qué negocios es?</summary><p>Para hostelería y venta al público con uno o varios locales llevados desde una oficina: bares, cafeterías, restaurantes, quioscos, hornos o tiendas.</p></details>
+      <details><summary>¿Cómo se conectan las cajas con la oficina?</summary><p>Cada local tiene su caja, que envía sus ventas a la oficina y recoge de ella los artículos y los precios. Desde la oficina ves el estado de cada local con un semáforo que se actualiza solo cada minuto.</p></details>
+      <details><summary>¿Se pueden cambiar los tickets desde la oficina?</summary><p>No. Los tickets y las cajas se consultan, pero no se tocan desde la oficina. Si un cliente necesita una factura a su nombre, se hace una factura en sustitución de sus tickets.</p></details>
+      <details><summary>¿Cumple con VERI*FACTU y el SII?</summary><p>Las facturas que se emiten desde la oficina están preparadas para VERI*FACTU, que el Real Decreto-ley 43/2026 ha aplazado al 6 de octubre de 2028 (pendiente de su convalidación en el Congreso). Si tu empresa está en el SII, los tickets y las facturas se envían solos a la Agencia Tributaria.</p></details>
+      <details><summary>¿Puedo usarlo fuera de la oficina?</summary><p>Sí. Además de en tu red local, el programa puede funcionar en la nube de Amazon Web Services (AWS), de forma segura, para entrar desde cualquier lugar y a cualquier hora. Es una opción con una cuota mensual por el servicio en la nube; si no la necesitas, trabajas en tu red local sin gastos fijos.</p></details>
+      <details><summary>¿Puedo traer los datos de mi programa actual?</summary><p>Sí. Estudiamos tu caso y pasamos clientes, proveedores y artículos con sus familias y precios.</p></details>
+      <details><summary>¿Está ya disponible?</summary><p>Está en la fase final de desarrollo. Si te interesa, escríbenos y te avisamos para que seas de los primeros en probarlo.</p></details>
+    </div>
+
     <div style="margin-top:72px">
-      <h2 style="font-size:1.35rem;margin-bottom:16px">La familia Pincho</h2>
+      <h3 style="margin-bottom:16px">Otros programas de la familia Pincho</h3>
+      <!-- Cuando cada programa tenga su web, cambia aquí su enlace -->
       <ul class="familia">
         <li><a href="https://pinchofacturacion.es"><img src="img/familia/facturacion.webp" alt="" width="96" height="96" loading="lazy"><span>Facturación</span></a></li>
-        <li class="actual"><span class="ficha" aria-current="page"><img src="img/familia/tpv.webp" alt="" width="96" height="96"><span>TPV</span></span></li>
+        <li class="actual"><span class="ficha" aria-current="page"><img src="img/familia/tpv.webp" alt="" width="96" height="96" loading="lazy"><span>TPV</span></span></li>
         <li><a href="https://pinchotalleres.es"><img src="img/familia/talleres.webp" alt="" width="96" height="96" loading="lazy"><span>Talleres</span></a></li>
         <li><a href="https://octaviogarciaorts.es"><img src="img/familia/almacen.webp" alt="" width="96" height="96" loading="lazy"><span>Almacén</span></a></li>
         <li><a href="https://pinchoresiduos.es"><img src="img/familia/residuos.webp" alt="" width="96" height="96" loading="lazy"><span>Residuos</span></a></li>
@@ -48,10 +437,42 @@
     </div>
   </div>
 </section>
+
+<!-- ============ CONTACTO ============ -->
+<section class="seccion contacto" id="contacto">
+  <div class="contenedor dos-columnas">
+    <div>
+      <h2>¿Lo vemos juntos?</h2>
+      <p class="entradilla">Cuéntanos a qué se dedica tu empresa y te enseñamos el programa sin compromiso.</p>
+      <ul class="datos-contacto">
+        <li><img src="img/iconos/correo.webp" alt="" width="64" height="64"><span><small>Correo</small><a href="mailto:correo@octaviogarciaorts.es">correo@octaviogarciaorts.es</a></span></li>
+        <li><img src="img/iconos/movil.webp" alt="" width="64" height="64"><span><small>Móvil</small><a href="tel:+34637442106">637 442 106</a></span></li>
+        <li><img src="img/iconos/telefono.webp" alt="" width="64" height="64"><span><small>Teléfono</small><a href="tel:+34966091133">96 609 11 33</a></span></li>
+      </ul>
+    </div>
+    <form class="formulario" id="formulario-contacto" data-correo="correo@octaviogarciaorts.es">
+      <div class="fila">
+        <label>Nombre<input name="nombre" required autocomplete="name"></label>
+        <label>Empresa<input name="empresa" autocomplete="organization"></label>
+      </div>
+      <div class="fila">
+        <label>Teléfono<input name="telefono" type="tel" autocomplete="tel"></label>
+        <label>Motivo
+          <select name="motivo"><option>Quiero una demostración</option><option>Quiero probarlo</option><option>Pedir presupuesto</option><option>Otra consulta</option></select>
+        </label>
+      </div>
+      <label>Mensaje<textarea name="mensaje" rows="4"></textarea></label>
+      <button class="boton boton-naranja" type="submit">Preparar el correo</button>
+      <p class="letra-pequena">Se abrirá tu programa de correo con el mensaje escrito para que lo envíes. Más información en la <a href="privacidad.html">política de privacidad</a>.</p>
+    </form>
+  </div>
+</section>
+
 </main>
+
 <footer class="pie">
   <div class="contenedor">
-    <div>© 2026 Octavio García Orts</div>
+    <div>© <span id="anio">2026</span> Octavio García Orts</div>
     <nav aria-label="Legal">
       <a href="https://octaviogarciaorts.es">octaviogarciaorts.es</a>
       <a href="aviso-legal.html">Aviso legal</a>
@@ -59,6 +480,9 @@
     </nav>
   </div>
 </footer>
+
+<script src="js/principal.js"></script>
 <script src="js/movimiento.js"></script>
+<script src="js/escenas.js"></script>
 </body>
 </html>

@@ -1,4 +1,4 @@
-// Pincho Facturación — lo que se mueve en la página (no hace falta tocar nada aquí)
+// Pincho TPV — lo que se mueve en la página (no hace falta tocar nada aquí)
 // · El fondo en movimiento del programa (el mismo dibujo que FondoAnimado.cs de Pincho.Shell)
 // · La pantalla de Inicio en directo: reloj, saludo, tarjetas que cuentan, gráfico y listas
 // · Detalles que se animan al llegar a la vista: el total de funciones, el QR de VERI*FACTU y los pasos
@@ -258,7 +258,7 @@
     var hoy = new Date(), anio = hoy.getFullYear(), mes = hoy.getMonth(), dia = hoy.getDate();
     var parte = dia / new Date(anio, mes + 1, 0).getDate();
     var r2 = function (v) { return Math.round(v * 100) / 100; };
-    var BASE = [15230.40, 16840.15, 19120.80, 17650.35, 20310.60, 21480.25, 18900.70, 12360.10, 19870.45, 21140.90, 20050.30, 22780.65];
+    var BASE = [32120.40, 29610.15, 35020.80, 37450.35, 40110.60, 45380.25, 56900.70, 55360.10, 44870.45, 38940.90, 35050.30, 41780.65];
     var CRECE = [1.111, 1.075, 1.116, 1.104, 1.121, 1.078, 1.092, 1.131, 1.094, 1.108, 1.112, 1.097];
     var anterior = BASE.slice();
     var actual = BASE.map(function (v, m) { return m < mes ? r2(v * CRECE[m]) : m === mes ? r2(v * CRECE[m] * parte) : 0; });
@@ -268,13 +268,13 @@
       ano: r2(suma(actual, mes + 1)), anoAnt: r2(suma(anterior, mes) + anterior[mes] * parte)
     };
     var VENCIDOS = [
-      ['Reformas Palmeral S. L.', 112, 1245.60], ['Talleres Mediterráneo', 96, 860.00], ['Cristalería del Centro', 64, 432.30],
-      ['Electro Hogar Sur', 38, 718.40], ['Panadería La Espiga', 21, 389.90], ['Asesoría Romero y Asociados', 12, 666.40]
+      ['Hotel de Ejemplo S. A.', 64, 390.00], ['Asociación Cultural de Ejemplo', 38, 480.00], ['Construcciones de Ejemplo S. L.', 12, 168.00]
     ];
     var MEJORES = [
-      ['Distribuciones Levante S. L.', 34, 13.7], ['Reformas Palmeral S. L.', 22, 9.3], ['Talleres Mediterráneo', 41, 8.6],
-      ['Electro Hogar Sur', 17, 6.9], ['Cristalería del Centro', 12, 5.8], ['Panadería La Espiga', 48, 4.4]
+      ['CONTADO', 38578, 99.5], ['Asociación Cultural de Ejemplo', 1, 0.3], ['Construcciones de Ejemplo S. L.', 1, 0.1], ['Hotel de Ejemplo S. A.', 1, 0.1]
     ];
+    var VENDIDOS = [['Caña', 'Cervezas', 6412, 8335.60], ['Café con leche', 'Cafés', 5880, 8232.00], ['Café solo', 'Cafés', 4105, 4926.00],
+      ['Tostada con tomate', 'Desayunos', 2210, 4420.00], ['Agua 50 cl', 'Refrescos', 1985, 2382.00], ['Tapa de ensaladilla', 'Tapas', 1340, 4690.00]];
     var conIva = false, tipo = 'barras', visto = false;
 
     $$('[data-anio]').forEach(function (e) { e.textContent = anio; });
@@ -309,25 +309,20 @@
     // Tarjetas
     function variacion(a, b) { var p = (a / b - 1) * 100; return { texto: (p >= 0 ? '▲ +' : '▼ ') + num(p, 1) + ' %', bien: p >= 0 }; }
     function tarjetas(desdeCero) {
-      var iva = conIva ? 'con IVA' : 'sin IVA', k = conIva ? 1.21 : 1;
-      $('[data-titulo="mes"]').textContent = 'Facturado en ' + MESES_LARGOS[mes] + ' · ' + iva;
-      $('[data-titulo="ano"]').textContent = 'Facturado en ' + anio + ' · ' + iva;
-      $('[data-titulo="grafico"]').textContent = 'Facturado por meses (' + iva + ')';
       var vm = variacion(datos.mes, datos.mesAnt), va = variacion(datos.ano, datos.anoAnt);
+      $('[data-titulo="ano"]').textContent = 'Ventas de ' + anio;
       var dm = $('[data-detalle="mes"]'), da = $('[data-detalle="ano"]');
-      dm.textContent = num(Math.max(1, Math.round(datos.mes / 806)), 0) + ' facturas · ' + vm.texto + ' sobre 1-' + dia + ' ' + MESES[mes] + ' ' + (anio - 1) + ' (' + eur(datos.mesAnt * k) + ')';
-      da.textContent = num(Math.round(datos.ano / 832), 0) + ' facturas · ' + va.texto + ' sobre ' + (anio - 1) + ' a la misma fecha (' + eur(datos.anoAnt * k) + ')';
+      dm.textContent = num(Math.max(1, Math.round(datos.mes / 15.7)), 0) + ' tickets · ' + vm.texto + ' sobre ' + MESES[mes] + ' ' + (anio - 1);
+      da.textContent = num(Math.round(datos.ano / 14.4), 0) + ' tickets · ' + va.texto + ' sobre ' + (anio - 1);
       dm.className = 't-detalle ' + (vm.bien ? 'bien' : 'mal');
       da.className = 't-detalle ' + (va.bien ? 'bien' : 'mal');
-      contar($('[data-valor="mes"]'), datos.mes * k, 2, ' €', desdeCero);
-      contar($('[data-valor="ano"]'), datos.ano * k, 2, ' €', desdeCero);
-      $('[data-detalle="albaranes"]').textContent = eur(2140 * k) + ' · ' + iva;
-      $('[data-detalle="compras"]').textContent = '14 documentos · ' + eur(3512.90) + ' el mismo mes de ' + (anio - 1);
+      contar($('[data-valor="mes"]'), datos.mes, 2, ' €', desdeCero);
+      contar($('[data-valor="ano"]'), datos.ano, 2, ' €', desdeCero);
       if (desdeCero) {
-        contar($('[data-valor="pendiente"]'), 31245.80, 2, ' €', true);
-        contar($('[data-valor="borradores"]'), 3, 0, '', true);
-        contar($('[data-valor="albaranes"]'), 5, 0, '', true);
-        contar($('[data-valor="compras"]'), 3870.25, 2, ' €', true);
+        contar($('[data-valor="hoy"]'), 1103.65, 2, ' €', true);
+        contar($('[data-valor="cajas"]'), 1, 0, '', true);
+        contar($('[data-valor="locales"]'), 4, 0, '', true);
+        contar($('[data-valor="gastos"]'), 32.20, 2, ' €', true);
       }
     }
 
@@ -439,33 +434,19 @@
       var f = new Date(hoy.getTime() - diasAtras * 864e5);
       return { texto: dos(f.getDate()) + '/' + dos(f.getMonth() + 1) + '/' + f.getFullYear(), anio: f.getFullYear() };
     }
-    var SEMANA = [[1, 'Cobro', 'Distribuciones Levante S. L.', 1820.40], [2, 'Pago', 'Suministros Industriales del Este', 645.00],
-      [3, 'Cobro', 'Electro Hogar Sur', 418.25], [4, 'Cobro', 'Talleres Mediterráneo', 2310.00], [5, 'Pago', 'Papelería Central', 96.80], [6, 'Cobro', 'Panadería La Espiga', 389.90]];
-    var PRESUPUESTOS = [['Reformas Palmeral S. L.', 2, 4850.00], ['Cristalería del Centro', 5, 1236.40], ['Asesoría Romero y Asociados', 8, 720.00],
-      ['Electro Hogar Sur', 12, 2980.75], ['Talleres Mediterráneo', 15, 615.30], ['Distribuciones Levante S. L.', 21, 9420.00]];
-    var STOCK = [[1043, 'Papel A4 80 g (caja 5 paquetes)', 3, 10], [2210, 'Tóner impresora láser negro', 1, 4], [3105, 'Rollo térmico 80 mm', 12, 40],
-      [4012, 'Etiquetas adhesivas 70×37', 2, 6], [5120, 'Archivador de palanca A4', 4, 12], [6008, 'Bolígrafo azul (caja 50)', 1, 3]];
     function listas() {
       var k = conIva ? 1.21 : 1;
-      $('[data-tabla="semana"] tbody').innerHTML = SEMANA.map(function (r) {
-        var f = fecha(-r[0]);
-        return '<tr' + (r[1] === 'Pago' ? ' class="rojo"' : '') + '><td class="ocultable">' + f.texto + '</td><td>' + r[1] + '</td><td>' + r[2] + '</td><td class="num">' + num(r[3], 2) + '</td></tr>';
-      }).join('');
-      $('[data-tabla="presupuestos"] tbody').innerHTML = PRESUPUESTOS.map(function (r, i) {
-        var f = fecha(r[1]);
-        return '<tr><td>PRE-' + (342 - i * 3) + '</td><td class="ocultable">' + f.texto + '</td><td>' + r[0] + '</td><td class="num">' + num(r[2] * k, 2) + '</td><td class="num">' + r[1] + '</td></tr>';
-      }).join('');
-      $('[data-tabla="stock"] tbody').innerHTML = STOCK.map(function (r) {
-        return '<tr><td class="num">' + r[0] + '</td><td>' + r[1] + '</td><td class="num">' + r[2] + '</td><td class="num">' + r[3] + '</td></tr>';
+      $('[data-tabla="vendidos"] tbody').innerHTML = VENDIDOS.map(function (r) {
+        return '<tr><td>' + r[0] + '</td><td>' + r[1] + '</td><td class="num">' + num(r[2], 0) + '</td><td class="num">' + num(r[3] * k, 2) + '</td></tr>';
       }).join('');
       $('[data-tabla="vencidos"] tbody').innerHTML = VENCIDOS.map(function (r, i) {
         var f = fecha(r[1]);
-        return '<tr' + (r[1] > 90 ? ' class="rojo"' : '') + '><td>' + r[0] + '</td><td>FAC-' + (87 + i * 13) +
+        return '<tr' + (r[1] > 60 ? ' class="rojo"' : '') + '><td>' + r[0] + '</td><td>F-' + (87 + i * 13) +
           '</td><td class="ocultable">' + f.texto + '</td><td class="num">' + r[1] + '</td><td class="num">' + num(r[2], 2) + '</td></tr>';
       }).join('');
       $('[data-tabla="clientes"] tbody').innerHTML = MEJORES.map(function (r) {
         return '<tr><td>' + r[0] + '</td><td class="num ocultable">' + r[1] + '</td><td class="num">' + num(datos.ano * k * r[2] / 100, 2) +
-          '</td><td class="num pct"><i style="--p:' + (r[2] / 15 * 100).toFixed(0) + '%"></i><span>' + num(r[2], 1) + ' %</span></td></tr>';
+          '</td><td class="num pct"><i style="--p:' + Math.min(100, r[2]).toFixed(0) + '%"></i><span>' + num(r[2], 1) + ' %</span></td></tr>';
       }).join('');
     }
     $$('[data-lista]').forEach(function (b) {
