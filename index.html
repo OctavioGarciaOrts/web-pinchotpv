@@ -21,9 +21,6 @@
 <!-- El fondo en movimiento del programa, detrás de toda la página (js/movimiento.js) -->
 <canvas class="fondo-pagina fondo-vivo" data-fondo="pagina" aria-hidden="true"></canvas>
 
-<div class="aviso-desarrollo">
-  Pincho TPV está en desarrollo. Si quieres probarlo antes que nadie, <a href="#contacto">escríbenos</a>.
-</div>
 
 <header class="barra">
   <div class="contenedor">
@@ -345,6 +342,19 @@
         <p class="modo-nota">Para Windows y para el móvil Android del encargado. Comparte los salones y las mesas con el TPV.</p>
       </article>
     </div>
+    <figure class="cine cine-sala" data-escenas>
+      <script type="application/json" class="cine-guion">{ "fotos": { "reservas": "img/escenas/re-dia.webp" }, "grupos": [ "Las reservas del día, mesa a mesa", "Confirmadas, pendientes y con aviso por WhatsApp" ], "tomas": [ { "foto": "reservas", "grupo": 0, "z": [ 1.35, 1.1 ], "c": [ [ 0.3, 0.2 ], [ 0.5, 0.4 ] ] }, { "foto": "reservas", "grupo": 1, "z": [ 1.15, 1.45 ], "c": [ [ 0.4, 0.6 ], [ 0.2, 0.75 ] ] } ], "efectos": [ "barrido", "iris" ] }</script>
+      <div class="cine-marco">
+        <canvas class="cine-lienzo" role="img" aria-label="Escenas de Pincho TPV Reservas: las reservas del día por mesa y salón, con su hora, su estado y los comensales"></canvas>
+        <div class="cine-velo" aria-hidden="true"></div>
+        <p class="cine-titulo" aria-hidden="true"><span class="cine-num">01</span><span class="cine-texto">Las reservas del día, mesa a mesa</span></p>
+        <div class="cine-progreso" aria-hidden="true"></div>
+        <button class="cine-pausa" type="button" aria-label="Pausar las escenas" aria-pressed="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-pausa" d="M8 5v14M16 5v14"/><path class="i-play" d="M8 5l11 7-11 7z"/></svg>
+        </button>
+      </div>
+      <figcaption class="nota">Imágenes reales de Pincho TPV Reservas con una tienda y unos clientes de ejemplo.</figcaption>
+    </figure>
   </div>
 </section>
 
@@ -530,7 +540,6 @@
       <details><summary>¿Cumple con VERI*FACTU y el SII?</summary><p>Las facturas que se emiten desde la oficina están preparadas para VERI*FACTU, que el Real Decreto-ley 43/2026 ha aplazado al 6 de octubre de 2028 (pendiente de su convalidación en el Congreso). Si tu empresa está en el SII, los tickets y las facturas se envían solos a la Agencia Tributaria.</p></details>
       <details><summary>¿Puedo usarlo fuera de la oficina?</summary><p>Sí. Además de en tu red local, el programa puede funcionar en la nube de Amazon Web Services (AWS), de forma segura, para entrar desde cualquier lugar y a cualquier hora. Es una opción con una cuota mensual por el servicio en la nube; si no la necesitas, trabajas en tu red local sin gastos fijos.</p></details>
       <details><summary>¿Puedo traer los datos de mi programa actual?</summary><p>Sí. Estudiamos tu caso y pasamos clientes, proveedores y artículos con sus familias y precios.</p></details>
-      <details><summary>¿Está ya disponible?</summary><p>Está en la fase final de desarrollo. Si te interesa, escríbenos y te avisamos para que seas de los primeros en probarlo.</p></details>
     </div>
 
     <div style="margin-top:72px">

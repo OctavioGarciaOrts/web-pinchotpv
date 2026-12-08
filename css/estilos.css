@@ -916,3 +916,4 @@ main { overflow-x: clip; }
 .modo-programa h3 { margin-top: 0; }
 .modo-programa .ventajas li { font-size: .96rem; line-height: 1.5; }
 @media (max-width: 1100px) { .modos.tres { grid-template-columns: 1fr; } }
+.cine-sala { margin-top: 40px; }
