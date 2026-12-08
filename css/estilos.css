@@ -920,5 +920,3 @@ main { overflow-x: clip; }
 @media (max-width: 1100px) { .modos.tres { grid-template-columns: 1fr; } }
 .cine-sala { margin-top: 40px; }
 
-/* ---------- WhatsApp en los datos de contacto (icono en img/iconos/whatsapp.webp, como los demás) ---------- */
-.dato-whatsapp a { color: #5be38f; }
