@@ -343,18 +343,23 @@
       </article>
     </div>
     <figure class="cine cine-sala" data-escenas>
-      <script type="application/json" class="cine-guion">{ "fotos": { "reservas": "img/escenas/re-dia.webp" }, "grupos": [ "Las reservas del día, mesa a mesa", "Confirmadas, pendientes y con aviso por WhatsApp" ], "tomas": [ { "foto": "reservas", "grupo": 0, "z": [ 1.35, 1.1 ], "c": [ [ 0.3, 0.2 ], [ 0.5, 0.4 ] ] }, { "foto": "reservas", "grupo": 1, "z": [ 1.15, 1.45 ], "c": [ [ 0.4, 0.6 ], [ 0.2, 0.75 ] ] } ], "efectos": [ "barrido", "iris" ] }</script>
+      <script type="application/json" class="cine-guion">{"fotos": {"comanda": "img/escenas/tm-comanda.webp", "entrantes": "img/escenas/tm-entrantes.webp", "cobro": "img/escenas/tm-cobro.webp", "comandas": "img/escenas/co-comandas.webp", "agrupar": "img/escenas/co-agrupar.webp", "jefe": "img/escenas/co-jefe.webp", "resumen": "img/escenas/co-resumen.webp", "reservas": "img/escenas/re-dia.webp"}, "grupos": ["La comanda, desde la tablet o la pantalla táctil", "Cobro en efectivo, con tarjeta o con Bizum", "En la cocina, cada mesa con su semáforo", "Cuántos quedan de cada plato", "El jefe de cocina, mesa a mesa", "Todas las comandas del día, con sus tiempos", "Las reservas del día, mesa a mesa", "Confirmadas, pendientes y con aviso por WhatsApp"], "pies": [0, 0, 1, 1, 1, 1, 2, 2], "tomas": [{"foto": "comanda", "grupo": 0, "z": [1.45, 1.2], "c": [[0.2, 0.3], [0.42, 0.35]]}, {"foto": "entrantes", "grupo": 0, "z": [1.55, 1.3], "c": [[0.62, 0.22], [0.5, 0.3]]}, {"foto": "cobro", "grupo": 1, "z": [1.6, 1.35], "c": [[0.5, 0.38], [0.5, 0.55]]}, {"foto": "comandas", "grupo": 2, "z": [1.5, 1.25], "c": [[0.2, 0.25], [0.45, 0.35]]}, {"foto": "agrupar", "grupo": 3, "z": [1.6, 1.4], "c": [[0.92, 0.3], [0.85, 0.55]]}, {"foto": "jefe", "grupo": 4, "z": [1.75, 1.5], "c": [[0.25, 0.1], [0.6, 0.15]]}, {"foto": "resumen", "grupo": 5, "z": [1.4, 1.2], "c": [[0.3, 0.4], [0.5, 0.45]]}, {"foto": "reservas", "grupo": 6, "z": [1.35, 1.1], "c": [[0.3, 0.2], [0.5, 0.4]]}, {"foto": "reservas", "grupo": 7, "z": [1.15, 1.45], "c": [[0.4, 0.6], [0.2, 0.75]]}], "efectos": ["barrido", "iris", "persiana", "mosaico", "barrido", "iris", "persiana", "mosaico", "barrido"]}</script>
       <div class="cine-marco">
-        <canvas class="cine-lienzo" role="img" aria-label="Escenas de Pincho TPV Reservas: las reservas del día por mesa y salón, con su hora, su estado y los comensales"></canvas>
+        <canvas class="cine-lienzo" role="img" aria-label="Escenas de Pincho TPV Móvil, Pincho TPV Cocina y Pincho TPV Reservas: la comanda y el cobro en la sala, las comandas en la pantalla de la cocina con su semáforo y las reservas del día"></canvas>
         <div class="cine-velo" aria-hidden="true"></div>
-        <p class="cine-titulo" aria-hidden="true"><span class="cine-num">01</span><span class="cine-texto">Las reservas del día, mesa a mesa</span></p>
+        <p class="cine-titulo" aria-hidden="true"><span class="cine-num">01</span><span class="cine-texto">La comanda, desde la tablet o la pantalla táctil</span></p>
         <div class="cine-progreso" aria-hidden="true"></div>
         <button class="cine-pausa" type="button" aria-label="Pausar las escenas" aria-pressed="false">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-pausa" d="M8 5v14M16 5v14"/><path class="i-play" d="M8 5l11 7-11 7z"/></svg>
         </button>
       </div>
-      <figcaption class="nota">Imágenes reales de Pincho TPV Reservas con una tienda y unos clientes de ejemplo.</figcaption>
+      <figcaption class="cine-pie">
+        <div><b>Pincho TPV Móvil</b><span>La comanda y el cobro, desde la tablet o la pantalla táctil.</span></div>
+        <div><b>Pincho TPV Cocina</b><span>Las comandas en la pantalla de la cocina, con su semáforo de tiempos.</span></div>
+        <div><b>Pincho TPV Reservas</b><span>Las reservas y los encargos del día, mesa a mesa.</span></div>
+      </figcaption>
     </figure>
+    <p class="nota">Imágenes reales de Pincho TPV Móvil, Cocina y Reservas con un local, unos camareros y unos clientes de ejemplo.</p>
   </div>
 </section>
 
